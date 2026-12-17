@@ -1,0 +1,524 @@
+/* ==========================================================================
+   ABDUL JAYA Service — Panel Admin UI (Bootstrap 5 + Blue/White Silva Theme)
+   ========================================================================== */
+
+:root {
+    --aj-primary: #1d4ed8;
+    --aj-primary-hover: #1e40af;
+    --aj-primary-soft: #eff6ff;
+    --aj-info: #0284c7;
+    --aj-info-soft: #f0f9ff;
+    --aj-success: #059669;
+    --aj-success-soft: #ecfdf5;
+    --aj-warning: #d97706;
+    --aj-warning-soft: #fffbeb;
+    --aj-danger: #dc2626;
+    --aj-danger-soft: #fef2f2;
+
+    --aj-body-bg: #f4f7fb;
+    --aj-surface: #ffffff;
+    --aj-border: #e5ecf6;
+    --aj-text: #1e293b;
+    --aj-text-muted: #64748b;
+
+    --aj-sidebar-width: 260px;
+    --aj-sidebar-bg: #ffffff;
+    --aj-sidebar-text: #334155;
+    --aj-topbar-height: 70px;
+    --aj-radius: 0.75rem;
+    --aj-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+    --aj-shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--aj-body-bg);
+    color: var(--aj-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Halaman Login Admin (/admin)
+   -------------------------------------------------------------------------- */
+
+body.admin-auth-body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.10), transparent 45%),
+        linear-gradient(135deg, #f0f6ff 0%, #f8fafc 55%, #e6f0ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.account-card {
+    background-color: var(--aj-surface);
+    border: 1px solid var(--aj-border);
+    border-radius: 1rem;
+    box-shadow: var(--aj-shadow-md);
+}
+
+.brand-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   Shell Dashboard (Sidebar + Topbar + Content)
+   -------------------------------------------------------------------------- */
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: var(--aj-sidebar-width);
+    background-color: var(--aj-sidebar-bg);
+    color: var(--aj-sidebar-text);
+    border-right: 1px solid var(--aj-border);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+    z-index: 1045;
+}
+
+.admin-sidebar .brand-area {
+    height: var(--aj-topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    border-bottom: 1px solid var(--aj-border);
+}
+
+.brand-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+}
+
+.brand-title-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.brand-role-tag {
+    color: var(--aj-primary);
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+.admin-nav {
+    padding: 1rem 0.85rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.admin-nav .nav-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    padding: 0.55rem 0.75rem 0.35rem;
+    font-weight: 700;
+}
+
+.admin-nav .nav-link {
+    color: var(--aj-sidebar-text);
+    border-radius: 0.55rem;
+    padding: 0.62rem 0.85rem;
+    font-size: 0.91rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.2rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav .nav-link:hover {
+    background-color: var(--aj-primary-soft);
+    color: var(--aj-primary);
+}
+
+.admin-nav .nav-link.active {
+    background-color: var(--aj-primary-soft);
+    color: var(--aj-primary);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--aj-primary);
+}
+
+.admin-nav .nav-link.disabled-link {
+    color: #94a3b8;
+    cursor: default;
+}
+
+.admin-nav .nav-link.disabled-link:hover {
+    background-color: transparent;
+    color: #94a3b8;
+}
+
+.admin-sidebar-footer {
+    padding: 0.9rem 1rem;
+    border-top: 1px solid var(--aj-border);
+    background-color: #fafcff;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    height: var(--aj-topbar-height);
+    background-color: var(--aj-surface);
+    border-bottom: 1px solid var(--aj-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.topbar-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0;
+}
+
+.topbar-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--aj-primary-soft);
+    color: var(--aj-primary);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.admin-footer {
+    background-color: var(--aj-surface);
+    border-top: 1px solid var(--aj-border);
+    padding: 0.9rem 1.5rem;
+    font-size: 0.82rem;
+    color: var(--aj-text-muted);
+}
+
+.sidebar-backdrop {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Kartu Statistik, Panel Konten, Tabel, & Form
+   -------------------------------------------------------------------------- */
+
+.admin-card {
+    background-color: var(--aj-surface);
+    border: 1px solid var(--aj-border);
+    border-radius: var(--aj-radius);
+    box-shadow: var(--aj-shadow-sm);
+}
+
+.admin-card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--aj-border);
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background-color: var(--aj-surface);
+    border: 1px solid var(--aj-border);
+    border-radius: var(--aj-radius);
+    box-shadow: var(--aj-shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--aj-primary);
+}
+
+.stat-card.stat-info::before {
+    background-color: var(--aj-info);
+}
+
+.stat-card.stat-success::before {
+    background-color: var(--aj-success);
+}
+
+.stat-card.stat-slate::before {
+    background-color: #334155;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--aj-text-muted);
+}
+
+.stat-value {
+    font-size: 1.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 0.45rem;
+}
+
+.stat-meta {
+    font-size: 0.8rem;
+    color: var(--aj-text-muted);
+    margin-top: 0.35rem;
+}
+
+.stat-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.stat-badge-primary {
+    background-color: var(--aj-primary-soft);
+    color: var(--aj-primary);
+}
+
+.stat-badge-info {
+    background-color: var(--aj-info-soft);
+    color: var(--aj-info);
+}
+
+.stat-badge-success {
+    background-color: var(--aj-success-soft);
+    color: var(--aj-success);
+}
+
+.stat-badge-slate {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+/* Tabel Admin */
+.admin-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.admin-table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--aj-border);
+    padding: 0.78rem 1rem;
+    white-space: nowrap;
+}
+
+.admin-table tbody td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #f8fbff;
+}
+
+/* Badge Status */
+.badge-soft-primary {
+    background-color: var(--aj-primary-soft);
+    color: var(--aj-primary);
+}
+
+.badge-soft-success {
+    background-color: var(--aj-success-soft);
+    color: var(--aj-success);
+}
+
+.badge-soft-warning {
+    background-color: var(--aj-warning-soft);
+    color: var(--aj-warning);
+}
+
+.badge-soft-danger {
+    background-color: var(--aj-danger-soft);
+    color: var(--aj-danger);
+}
+
+/* Form & Tombol */
+.form-label {
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.form-control,
+.form-select {
+    border-color: #cbd5e1;
+    border-radius: 0.5rem;
+    padding: 0.58rem 0.85rem;
+    font-size: 0.94rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--aj-primary);
+    box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.14);
+}
+
+.btn-admin-primary {
+    background-color: var(--aj-primary);
+    border-color: var(--aj-primary);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1.05rem;
+}
+
+.btn-admin-primary:hover,
+.btn-admin-primary:focus {
+    background-color: var(--aj-primary-hover);
+    border-color: var(--aj-primary-hover);
+    color: #ffffff;
+}
+
+.btn-admin-outline {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-weight: 500;
+    border-radius: 0.5rem;
+}
+
+.btn-admin-outline:hover {
+    background-color: var(--aj-primary-soft);
+    border-color: var(--aj-primary);
+    color: var(--aj-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Responsivitas Tablet & Layar HP Klien
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    body.sidebar-open .admin-sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 1040;
+    }
+
+    .admin-topbar {
+        padding: 0 1rem;
+    }
+
+    .admin-content {
+        padding: 1rem;
+    }
+
+    .admin-footer {
+        padding: 0.85rem 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.admin-auth-body {
+        padding: 0.85rem;
+    }
+
+    .stat-value {
+        font-size: 1.65rem;
+    }
+
+    .btn,
+    .form-control,
+    .form-select {
+        min-height: 42px;
+    }
+}
