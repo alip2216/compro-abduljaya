@@ -37,11 +37,27 @@
                     <span>Dashboard</span>
                 </a>
 
-                <div class="nav-label mt-3">Konten (Fase Berikutnya)</div>
-                <span class="nav-link disabled-link">Layanan</span>
-                <span class="nav-link disabled-link">Portofolio Proyek</span>
-                <span class="nav-link disabled-link">Moderasi Ulasan</span>
-                <span class="nav-link disabled-link">FAQ &amp; Pengaturan</span>
+                <div class="nav-label mt-3">Manajemen Konten</div>
+                <a href="{{ route('admin.services.index') }}" class="nav-link {{ request()->routeIs('admin.services.*') ? 'active' : '' }}">
+                    <span>Layanan</span>
+                </a>
+                <a href="{{ route('admin.projects.index') }}" class="nav-link {{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">
+                    <span>Portofolio Proyek</span>
+                </a>
+                <a href="{{ route('admin.reviews.index') }}" class="nav-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
+                    <span>Moderasi Ulasan</span>
+                    @if (($pendingReviewsCount ?? 0) > 0)
+                        <span class="badge rounded-pill bg-warning text-dark">{{ $pendingReviewsCount }}</span>
+                    @endif
+                </a>
+                <a href="{{ route('admin.faqs.index') }}" class="nav-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}">
+                    <span>FAQ</span>
+                </a>
+
+                <div class="nav-label mt-3">Konfigurasi</div>
+                <a href="{{ route('admin.settings.edit') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+                    <span>Pengaturan Situs</span>
+                </a>
             </nav>
 
             <div class="admin-sidebar-footer">
